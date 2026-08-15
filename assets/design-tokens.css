@@ -1,0 +1,162 @@
+/* desk-ops · 视觉令牌
+ * 投研台看板与报告输出 HTML 时的设计变量。
+ * 与 investor-skill 同源色板，三视角看板、早报、周报共用。
+ * 中国金融惯例：涨红跌绿。
+ */
+
+:root {
+  /* ---- 品牌 ---- */
+  --brand-primary: #1a1a4e;      /* OPC-Studio 深蓝主调 */
+  --brand-accent: #185fa5;       /* 信号蓝，用于链接与标签 */
+
+  /* ---- 纸面与层次 ---- */
+  --surface-page: #fafaf8;       /* 页面底 */
+  --surface-card: #ffffff;       /* 卡片 */
+  --surface-muted: #f1efe8;      /* 表头、分组底 */
+  --surface-dark: #1a1a4e;       /* 深色块（文字必须显式设为浅色）*/
+
+  /* ---- 文字 ---- */
+  --text-primary: #2c2c2a;
+  --text-secondary: #5f5e5a;
+  --text-tertiary: #888780;
+  --text-on-dark: #f4f1eb;       /* 深色块上的文字，不许依赖继承 */
+
+  /* ---- 边框 ---- */
+  --border-light: rgba(0, 0, 0, 0.06);
+  --border-base: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.16);
+
+  /* ---- 情绪语义（sentiment）---- */
+  --c-negative: #a32d2d;         /* 负面信号 —— 中国惯例红色代表警示与上涨 */
+  --c-negative-bg: #fcebeb;
+  --c-neutral: #5f5e5a;
+  --c-neutral-bg: #f1efe8;
+  --c-positive: #0f6e56;         /* 正面信号用绿色 */
+  --c-positive-bg: #e1f5ee;
+
+  /* ---- 置信度（confidence）---- */
+  --c-conf-high: #0f6e56;
+  --c-conf-mid: #854f0b;
+  --c-conf-low: #888780;
+
+  /* ---- 行情涨跌（涨红跌绿，中国惯例，与欧美相反）---- */
+  --c-up: #a32d2d;               /* 涨 —— 红 */
+  --c-down: #0f6e56;             /* 跌 —— 绿 */
+  --c-flat: #5f5e5a;
+
+  /* ---- 信号分类标签底色 ---- */
+  --cls-judicial: #fcebeb;       /* 司法行政 —— 最高警示 */
+  --cls-equity: #e6f1fb;         /* 股权融资 */
+  --cls-personnel: #faeeda;      /* 人员 */
+  --cls-business: #eaf3de;       /* 业务 */
+  --cls-financial: #fbeaf0;      /* 财务 */
+  --cls-sentiment: #f1efe8;      /* 舆情 */
+  --cls-policy: #eeedfe;         /* 政策行业 */
+  --cls-other: #f1efe8;
+
+  /* ---- 字体 ---- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC",
+               "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "SF Mono", Menlo, Consolas, monospace;
+  --font-serif: "Times New Roman", "Songti SC", serif;
+
+  /* ---- 字号 ---- */
+  --fs-h1: 20px;
+  --fs-h2: 15px;
+  --fs-h3: 14px;
+  --fs-body: 13px;
+  --fs-meta: 12px;
+  --fs-micro: 11px;
+
+  /* ---- 字重（仅两档）---- */
+  --fw-regular: 400;
+  --fw-medium: 500;
+
+  /* ---- 间距 ---- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  /* ---- 圆角 ---- */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* ---- 行高 ---- */
+  --lh-tight: 1.4;
+  --lh-base: 1.6;
+  --lh-loose: 1.75;
+}
+
+/* ---- 工具类 ---- */
+
+.signal-row {
+  border-left: 3px solid var(--c-neutral);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--surface-card);
+  border-bottom: 1px solid var(--border-light);
+}
+.signal-row.is-negative { border-left-color: var(--c-negative); }
+.signal-row.is-positive { border-left-color: var(--c-positive); }
+
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-tight);
+  white-space: nowrap;
+}
+
+.alert-strip {
+  background: var(--c-negative-bg);
+  color: var(--c-negative);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-body);
+}
+
+/* 深色块内文字必须显式设色，不依赖继承 */
+.callout-strip {
+  background: var(--surface-dark);
+  color: var(--text-on-dark);
+  padding: var(--sp-4);
+  border-radius: var(--radius-md);
+}
+.callout-strip * { color: var(--text-on-dark); }
+
+.num { font-variant-numeric: tabular-nums; }
+
+.footer-note {
+  font-size: var(--fs-meta);
+  color: var(--text-tertiary);
+  line-height: var(--lh-loose);
+}
+
+/* ---- desk-ops 专用：看板状态语义 ---- */
+:root {
+  --c-alert: #a32d2d;            /* 需处理：逾期、高风险、停滞 >30 天 */
+  --c-alert-bg: #fcebeb;
+  --c-warn: #854f0b;             /* 留意：停滞 15-30 天 */
+  --c-warn-bg: #faeeda;
+  --c-ok: #0f6e56;               /* 正常 */
+  --c-ok-bg: #e1f5ee;
+
+  /* 阶段标签底色（与 STAGE_ORDER 对应） */
+  --stage-sourcing: #f1efe8;
+  --stage-pipeline: #e6f1fb;
+  --stage-dd: #faeeda;
+  --stage-ic: #eeedfe;
+  --stage-invested: #e1f5ee;
+  --stage-passed: #f1efe8;
+  --stage-exited: #eaf3de;
+}
+
+/* 看板视角切换 */
+.tab { cursor: pointer; }
+.tab.on { background: var(--brand-primary); color: #fff; }
+.view { display: none; }
+.view.on { display: block; }
